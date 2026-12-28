@@ -108,28 +108,112 @@
 
 <p>Change these credentials after installation. The installer lets you create your own admin account during setup.</p>
 
-<h2>Third-Party Services and Costs</h2>
+<h2>Your own credentials</h2>
 
-<p><strong>Cost warning:</strong> Third-party services and APIs are not included in the CodeCanyon listing price and will incur additional costs, billed separately by each provider. These costs vary with your usage and traffic volume. For example, Firebase (push notifications and Google sign-in) and OAuth/social login providers may charge based on active users, authentication requests or notification message volume. Plan your budget accordingly.</p>
-
-<p>Depending on the features you enable, you may need your own keys or accounts for:</p>
+<p><strong>No author accounts, API keys, merchant IDs, payment credentials, Firebase projects, map keys, AI keys or other secrets are included in this item.</strong> Every credential is blank or a clearly marked placeholder and must be created and configured by you before going live:</p>
 
 <ul>
-  <li>Google Maps, Places, Geocoding and Directions APIs (maps, address search and route display).</li>
-  <li>Firebase Cloud Messaging / Firebase project (push notifications and optional Google sign-in) &mdash; usage-based costs may apply depending on traffic volume; APNs key for iOS and SHA-1 fingerprints for Android.</li>
-  <li>Payment gateways: Stripe, PayPal, Paystack and/or PayFast (whichever you enable).</li>
-  <li>LLM providers: Google Gemini, OpenAI, Anthropic, Groq, OpenRouter or any OpenAI-compatible endpoint (AI assistants).</li>
-  <li>Flights and travel data: Duffel, Flightradar24, FlightAware AeroAPI and Geoapify (optional flight/travel features).</li>
-  <li>Pusher (real-time chat/presence), SMS/OTP providers, SMTP email service and Sentry crash reporting (optional).</li>
+  <li><strong>Laravel API (<code>laravel/.env.example</code>):</strong> empty placeholders for Google, Facebook, Apple and OAuth sign-in, Gemini, OpenAI, Anthropic, Groq, OpenRouter and custom OpenAI-compatible AI keys, Stripe, PayPal, Paystack and PayFast, Duffel, Flightradar24, FlightAware, Pusher, AWS/S3 and SMTP email.</li>
+  <li><strong>Customer and merchant Flutter apps:</strong> Firebase configuration files are placeholders (<code>YOUR_FIREBASE_API_KEY</code>, <code>your-firebase-project-id</code>, <code>YOUR_FIREBASE_ANDROID_API_KEY</code>) and the Android map key is <code>YOUR_GOOGLE_MAPS_API_KEY</code>. Replace them with your own Firebase project files and Google Maps key, and pass your own <code>API_BASE_URL</code>.</li>
+  <li><strong>Next.js web storefront (<code>web_app/.env.example</code>):</strong> set your own API URL, <code>NEXT_PUBLIC_GOOGLE_MAPS_KEY</code>, <code>SESSION_SECRET</code>, optional Sentry DSN and optional Google Analytics ID.</li>
+  <li><strong>Admin panel:</strong> payment gateway credentials and provider toggles are entered by you in <strong>Business Setup → Payment</strong>, AI provider settings in <strong>AI &amp; Health</strong>, maps/SMS/Firebase settings in their respective tabs, and API secrets stay in your server <code>.env</code>.</li>
+  <li><strong>Demo credentials:</strong> the demo accounts shipped in the database dump (<code>admin@example.com</code> and <code>demo@example.com</code>) are for evaluation only. Change or remove them before launch.</li>
 </ul>
 
-<p><strong>Firebase and OAuth costs:</strong> Firebase services and OAuth/social sign-in providers (Google, Facebook, Apple) may involve costs that depend on your traffic volume, such as active users, authentication requests and push notification messages. Check each provider's current pricing before launch; these charges are not included in the CodeCanyon listing price.</p>
+<p>The bundled documentation lists every value you must replace before building and deploying.</p>
 
-<p>All third-party API keys and secrets are configured by the buyer in <code>laravel/.env</code> or the admin panel; no real keys are included in the package. AI features send the prompts you submit to the provider you configure. AI-generated responses may contain errors and should be reviewed. No fake user profiles, automated bot accounts or undisclosed cash-out flows are included.</p>
+<h2>Credits</h2>
 
-<h2>AI Tool Disclosure</h2>
+<ul>
+  <li><strong>Icons:</strong> HugeIcons 4.5.0 (MIT, © Halal Labs) in the Flutter design system; Heroicons (MIT) in the Filament admin panel; platform status icons are rendered by the operating system / browser.</li>
+  <li><strong>Fonts:</strong> Google Sans Flex, Fredoka, Sora and Space Grotesk, licensed under the SIL Open Font License 1.1 and bundled from Google Fonts. The Fredoka and Google Sans Flex font licence notices are retained with the fonts.</li>
+  <li><strong>Open-source frameworks and libraries:</strong> Laravel 13, Filament 5, Flutter, Next.js 16, React 19, Tailwind CSS 4, Leaflet, next-intl, Riverpod, Dio, AutoRoute, Freezed, Lottie, google_maps_flutter, Firebase SDKs, Sentry SDKs and the other Composer, npm and Pub packages used by the project, each under its own open-source licence. Dependencies are installed by you with Composer, npm and Flutter.</li>
+  <li><strong>Demo photography from Unsplash:</strong> Bangaroo One imagery by JESHOOTS.COM, Maria Lin Kim and Spencer Davis; demo account avatar by Jurica Koletić. Source links are recorded in <code>laravel/public/uploads/demo/bangaroo-one/ATTRIBUTIONS.txt</code> and <code>laravel/public/uploads/demo/avatars/ATTRIBUTIONS.txt</code>.</li>
+  <li><strong>Demo photography from Vecteezy:</strong> demo landing/module and partner photos (washing, night city, concierge, chef, coffee, warehouse and cycling sets). Required attribution URLs and resource metadata are recorded in the matching <code>.license.json</code> files under <code>laravel/public/uploads/demo/landing/</code>.</li>
+  <li><strong>Pet artwork:</strong> Kip the health rabbit — &ldquo;Bunny cute rabbit sticker&rdquo; by <a href="https://api.vecteezy.com/free-png/bunny" target="_blank" rel="noopener">gstudioimstudio / gstudioimagen on Vecteezy</a>.</li>
+  <li><strong>Presentation assets:</strong> UI screenshots are captures of the running Bangaroo applications; the presentation layout, section graphics and copy were composed with AI assistance and reviewed by the author.</li>
+</ul>
 
-<p>A 10% portion of this item — including source code, documentation and graphic assets — were assisted by AI tools, with review and editing by the author. This disclosure is provided for transparency. The AI assistant features inside the product are separate: they send prompts to the third-party LLM provider you configure in the admin panel, as described above.</p>
+<p>The demo images are placeholders for demonstration. Before a commercial launch, replace them with your own licensed store, product, restaurant, hotel, cinema and brand imagery, or keep them only where their licences and attribution requirements are met.</p>
+
+<h2>Third-party services: important notice</h2>
+
+<p>This item connects to services run by independent companies. <strong>Each one operates under its own terms of service, its own account approval process and its own fee structure, and using them may involve costs entirely outside this item's purchase price.</strong> You create every account yourself and pay every fee yourself. No author accounts, API keys, merchant IDs, Firebase projects, Google Maps keys, payment credentials, LLM keys, flight-data tokens, SMS sender IDs, OAuth client IDs or analytics IDs are included.</p>
+
+<h2>COST WARNING: Third-Party APIs and Services</h2>
+
+<p><strong>COST WARNING:</strong> All third-party APIs and services used by Bangaroo are billed separately by their providers and are <strong>not included in the CodeCanyon listing price</strong>. Usage costs vary with traffic, orders, users, locations, AI tokens, notifications and bookings. Creating an account is your responsibility, and all usage charges, subscription fees, overage fees, transaction fees and taxes are paid by you.</p>
+
+<h3>COST WARNING: Firebase (Google)</h3>
+
+<p>The Flutter apps use your own Firebase project for phone, Google and Apple sign-in and Firebase Cloud Messaging (FCM) push notifications, and initialize Firebase at startup. The package ships placeholder <code>google-services.json</code>, <code>GoogleService-Info.plist</code> and <code>firebase_options.dart</code> files. Firebase's free Spark plan has usage limits; the pay-as-you-go Blaze plan and elevated authentication, phone-verification, messaging and infrastructure usage are billed to your Google account. Check Firebase pricing and set budget alerts before launch.</p>
+
+<h3>COST WARNING: Google Maps Platform and Geoapify</h3>
+
+<p>Maps, place search, geocoding, directions and delivery-zone routing require your own Google Maps Platform account and API key (Maps SDK for Android/iOS, Places, Geocoding and Directions as applicable) and/or a Geoapify account for the web storefront and routing fallback. Maps APIs are billed by usage (loads, searches, geocoding and route requests); enable only the APIs you need and set quotas/billing alerts in your account.</p>
+
+<h3>COST WARNING: Payment gateways</h3>
+
+<p>Bangaroo supports configurable third-party payment gateways. Primary credentials are configured for Stripe, PayPal, Paystack and PayFast, and the admin panel lists additional supported gateways: SSLCommerz, Razorpay, Flutterwave, MercadoPago, Paymob, LiqPay, Klarna, Fatoorah, bKash, PayTabs, Paytm, SenangPay and Swish. Bangaroo One recurring billing is designed for Stripe Billing or Paystack subscriptions when enabled.</p>
+
+<p><strong>Third-party payment gateways are third-party services and may charge transaction fees or other service fees depending on their pricing plans. Most require merchant account approval and verification before accepting live payments. These services are not included in the purchase price, and buyers are responsible for creating their own accounts, completing any required approval processes, configuring API keys, and covering all applicable fees.</strong> You are also responsible for gateway terms, refunds, chargebacks, tax and payment-compliance requirements in your market.</p>
+
+<h3>COST WARNING: AI providers</h3>
+
+<p>The AI features (Cart Assist, Health Assistant, support answers, catalog AI and recommendations) run through the provider you configure: Google Gemini, OpenAI, Anthropic, Groq, OpenRouter or any OpenAI-compatible custom endpoint. You need your own API key and an active billing account with the chosen provider. Every request is billed by that provider according to its token/request pricing. Features stay off or fall back gracefully when no key is configured, but you remain responsible for all AI usage charges and rate limits.</p>
+
+<h3>COST WARNING: Flights, live tracking and travel data</h3>
+
+<p>Live flight search and booking require your own Duffel access token (test and live tokens; live bookings require a funded Duffel balance). Live aircraft positions use Flightradar24 (credit-based API) and flight status/push alerts use FlightAware AeroAPI. Each provider has its own pricing, credits, limits and approval terms. Without these accounts, travel-desk request forms and graceful fallbacks are used.</p>
+
+<h3>COST WARNING: Other optional services, communication and infrastructure</h3>
+
+<ul>
+  <li><strong>Pusher</strong> (optional real-time chat/presence): own Pusher app; free tier limits and paid plans apply.</li>
+  <li><strong>SMS/OTP providers</strong> (Twilio, Vonage/Nexmo, MSG91 and 2Factor): own accounts and per-message/per-verification fees. Firebase phone verification may also incur usage charges.</li>
+  <li><strong>Email/SMTP:</strong> your own SMTP server or email provider for order notifications, password resets and support mail; sending volume may be billed by your provider.</li>
+  <li><strong>Sentry</strong> (optional crash reporting for the Flutter apps and Next.js web storefront): own Sentry project/DSN on your account; free tiers and paid plans apply.</li>
+  <li><strong>Apple HealthKit / Google Health Connect</strong> (optional): read-only import of weight, steps, sleep and heart data after user permission. Requires your own app configuration and developer accounts; manual entry always remains available.</li>
+  <li><strong>Hosting, domain, SSL, storage and CDN:</strong> hosting PHP/MySQL, queue workers, Node.js for Next.js, object storage (local or S3-compatible) and CDN/bandwidth costs are yours.</li>
+  <li><strong>Store and developer accounts:</strong> Apple Developer Program, Google Play Console, domain registration, SSL and email/domain verification fees are your responsibility.</li>
+</ul>
+
+<h2>In-app purchases on iOS and Android</h2>
+
+<p>Orders, wallet top-ups, gift cards, Bangaroo One memberships and other paid features in the iOS and Android apps are initiated in the app and completed through the third-party payment gateway(s) you configure on your server (for example Stripe, Paystack, PayPal or PayFast) via secure checkout, or using the customer's wallet balance. The package does not bundle a native Apple In-App Purchase or Google Play Billing integration or a RevenueCat project.</p>
+
+<p>Apple App Store and Google Play policies may require their own in-app purchase system for certain digital goods, memberships or subscriptions, and may affect whether external payment links are allowed. You are responsible for complying with App Store Review Guidelines and Google Play Billing policies, for your Apple Developer Program and Google Play Console accounts and fees, and for any store commissions Apple or Google apply to transactions.</p>
+
+<h2>Content Disclosure</h2>
+
+<ul>
+  <li><strong>Demo catalogue and data:</strong> Bangaroo ships as a complete super-app with demo data so you can run it end-to-end out of the box. The included database dump contains sample stores, restaurants, products, categories, orders, customers, merchants, delivery accounts, wallet balances, memberships, health records, deals, gifts, travel and booking records, and demo admin/customer credentials. Replace or delete this demo content and the demo accounts before launch.</li>
+  <li><strong>Demo imagery:</strong> Demo product, store, module and health images are placeholders sourced from Unsplash and Vecteezy (credited above) and asset catalogues. Replace them with your own licensed catalogue imagery before commercial use.</li>
+  <li><strong>Your catalogue and user content:</strong> You are responsible for all content you publish or enable: store and product listings, prices, stock, restaurant menus, pharmacy items, property and rental listings, travel and cinema information, promotions, images and descriptions. You are also responsible for moderating customer reviews, chat messages, reels/comments and support conversations; the admin panel provides moderation tools, but moderation and compliance are your responsibility.</li>
+  <li><strong>Health content:</strong> The Health Assistant, scores, meal plans, allergy filters and Kip pet are general wellness tools and do not provide medical advice, diagnosis or treatment. Always review AI-generated health and nutrition output. HealthKit/Health Connect import is optional and read-only with user consent.</li>
+  <li><strong>Finance and membership:</strong> Wallet, PayLater, loans, insurance products, savings pots, transfers, gift balances and Bangaroo One memberships are software features whose products, limits, fees and content are configured by the admin. No banking, lending, insurance, money-transfer or investment licence is included, and demo financial products are not real offers. You are responsible for obtaining any required licences, partner agreements, KYC/AML controls, disclosures and regulatory approvals in your jurisdiction.</li>
+  <li><strong>Travel, flights, bookings and real-world services:</strong> Demo listings and sample content are illustrative. Live flight search and tracking require the third-party accounts listed above, and merchant, restaurant, hotel, cinema, rental and ride supplies must be sourced and contracted by you. You are responsible for the accuracy of fares, availability, schedules, reservations and booking terms.</li>
+  <li><strong>AI-generated content:</strong> Prompts sent to and responses received from the configured LLM provider may be generated by machine and can be inaccurate, incomplete or unsuitable. You must review AI output and ensure your use complies with the provider's terms and your local laws.</li>
+  <li><strong>No fake engagement:</strong> The package contains no automated fake user profiles, engagement bots or undisclosed cash-out mechanics. The shipped demo users and transactions exist only to demonstrate the software and must be replaced or cleared before launch.</li>
+</ul>
+
+<h2>AI Usage Disclosure</h2>
+
+<p><strong>Were AI tools used to create this item? Yes.</strong> AI tools were used to assist in creating and improving this item: the Flutter customer and merchant apps, the Laravel API and Filament admin panel, the Next.js web storefront, the documentation, the item description and the presentation graphics were developed, drafted or refined with AI assistance, then reviewed, tested and edited by the author. The screenshots in this description are captures of the running application with the included demo data; the presentation layout and copy were AI-assisted and reviewed by the author.</p>
+
+<p><strong>AI as a feature inside Bangaroo.</strong> The product includes optional AI-powered features that call a third-party provider at runtime:</p>
+
+<ul>
+  <li><strong>AI Cart Assist:</strong> understands a shopping request in text, voice or a photo and turns it into a shopping list by matching products from your local catalogue.</li>
+  <li><strong>Health Assistant:</strong> generates weekly meal plans and ingredient matches, suggests meal swaps and provides friendly coaching; calorie and allergy checks run alongside the AI output.</li>
+  <li><strong>Support answers:</strong> responds to customer support questions using your FAQs and admin-configured content.</li>
+  <li><strong>Catalog AI and recommendations:</strong> helps generate product descriptions and personalised product recommendations.</li>
+  <li><strong>AI Tools panel:</strong> admins can test providers, select the model/provider per feature stage and inspect request logs.</li>
+</ul>
+
+<p>These features require your own API key for the provider you choose (Google Gemini, OpenAI, Anthropic, Groq, OpenRouter or a custom OpenAI-compatible endpoint). API keys are stored server-side in your <code>.env</code>, never shipped to the mobile or web clients. Providers are swappable from the admin panel, and the features can be switched off; when no key is configured they stay off or fall back gracefully.</p>
+
+<p>All AI output is generated by third-party models and may be inaccurate, incomplete or inappropriate. It is not professional medical, financial, legal or safety advice. You are responsible for the prompts and data you send, for complying with the selected provider's terms and privacy practices, for reviewing and moderating generated content before it reaches users, and for all provider usage charges.</p>
 
 <h2>Documentation and Support</h2>
 
