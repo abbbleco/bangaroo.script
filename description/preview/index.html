@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=590, initial-scale=1">
+<title>Bangaroo — CodeCanyon Preview</title>
+<style>
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url("assets/fonts/GoogleSansFlex-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url("assets/fonts/GoogleSansFlex-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url("assets/fonts/GoogleSansFlex-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url("assets/fonts/GoogleSansFlex-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Fredoka";
+    src: url("assets/fonts/Fredoka-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  :root {
+    --ink: #0a170b;
+    --deep-green: #1a6b12;
+    --neon: #34f016;
+    --neon-soft: #a8ff7f;
+    --muted: #4f6b50;
+    --line: rgba(10, 30, 11, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    width: 590px;
+    height: 300px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #eefee8;
+  }
+
+  body {
+    position: relative;
+    font-family: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Soft neon-green light-mode background */
+  .canvas {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 300px 240px at 0% 6%, #c6ffb2 0%, rgba(198, 255, 178, 0) 72%),
+      radial-gradient(ellipse 360px 280px at 96% 84%, #d4ffc5 0%, rgba(212, 255, 197, 0) 72%),
+      linear-gradient(128deg, #d0ffbf 0%, #ecffe4 34%, #ffffff 63%, #f2ffec 100%);
+  }
+
+  .canvas::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    left: -150px;
+    top: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 240, 22, 0.18), rgba(52, 240, 22, 0) 68%);
+    filter: blur(4px);
+  }
+
+  .canvas::after {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -250px;
+    top: -260px;
+    border-radius: 50%;
+    border: 1px solid rgba(52, 240, 22, 0.2);
+    box-shadow:
+      0 0 0 36px rgba(52, 240, 22, 0.045),
+      0 0 0 72px rgba(52, 240, 22, 0.028);
+    pointer-events: none;
+  }
+
+  .copy {
+    position: absolute;
+    left: 22px;
+    top: 16px;
+    width: 190px;
+    z-index: 5;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 31px;
+  }
+
+  .brand img {
+    width: 29px;
+    height: 29px;
+    display: block;
+  }
+
+  .brand .wordmark {
+    font-family: "Fredoka", "Google Sans Flex", sans-serif;
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: -0.55px;
+    color: #0a190c;
+    padding-top: 2px;
+  }
+
+  h1 {
+    margin: 10px 0 0;
+    font-size: 15.8px;
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -0.22px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  h1 .first {
+    display: inline-block;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    text-transform: uppercase;
+    padding: 0 1px;
+    background: linear-gradient(180deg, transparent 60%, #99ff70 60%, #99ff70 93%, transparent 93%);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin-top: 7px;
+    width: 156px;
+    font-size: 6.2px;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--deep-green);
+    white-space: normal;
+  }
+
+  .eyebrow i {
+    margin-top: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--neon);
+    box-shadow: 0 0 0 2px rgba(52, 240, 22, 0.18);
+    flex: 0 0 5px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4.5px;
+    font-size: 9.4px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.05px;
+    color: #0b1a0c;
+    white-space: nowrap;
+  }
+
+  li:last-child { margin-bottom: 0; }
+
+  .check {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #0c1b0d;
+    box-shadow: 0 2px 4px rgba(7, 35, 9, 0.18);
+    flex: 0 0 11px;
+  }
+
+  .check svg {
+    width: 6px;
+    height: 6px;
+    display: block;
+  }
+
+  .stack {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .chip {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #f5fff1;
+    border: 1px solid rgba(12, 48, 13, 0.13);
+    box-shadow: 0 5px 10px rgba(24, 92, 21, 0.12);
+    flex: 0 0 24px;
+  }
+
+  .chip svg { display: block; }
+  .chip.flutter svg { width: 13px; height: 13px; }
+  .chip.laravel svg { width: 12px; height: 12px; }
+  .chip.filament svg { width: 13px; height: 13px; }
+  .chip.next svg { width: 12px; height: 12px; }
+  .chip.ios {
+    font-size: 7.2px;
+    font-weight: 700;
+    letter-spacing: -0.15px;
+    color: #0a170b;
+  }
+  .chip.android svg { width: 14px; height: 14px; }
+
+  /* Top marketing tagline */
+  .tagline {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    z-index: 6;
+    text-align: right;
+    font-size: 8.9px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: 0.22px;
+    text-transform: uppercase;
+    color: #0a170b;
+  }
+
+  .tagline span {
+    display: block;
+  }
+
+  .tagline em {
+    font-style: normal;
+    color: #1d7d12;
+  }
+
+  /* 18 modules sticker */
+  .sticker {
+    position: absolute;
+    left: 286px;
+    top: -15px;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 25%, #173019 0%, #0b1a0c 62%, #071008 100%);
+    border: 2px solid #7dff52;
+    box-shadow:
+      0 10px 22px rgba(8, 42, 7, 0.34),
+      inset 0 0 0 3px rgba(125, 255, 82, 0.12);
+    transform: rotate(6deg);
+    color: #fff;
+  }
+
+  .sticker small {
+    font-size: 5.6px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+    color: #b9eaaa;
+  }
+
+  .sticker strong {
+    font-size: 25px;
+    line-height: 0.96;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #86ff5a;
+    margin-top: 1px;
+  }
+
+  .sticker span {
+    font-size: 7.1px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.75px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Light-mode web storefront */
+  .browser {
+    position: absolute;
+    left: 205px;
+    top: 44px;
+    width: 430px;
+    z-index: 2;
+    border-radius: 14px 0 0 14px;
+    border: 3px solid #fff;
+    border-right: 0;
+    background: #fff;
+    box-shadow:
+      0 24px 44px -14px rgba(8, 45, 10, 0.34),
+      0 0 0 1px rgba(10, 32, 11, 0.08);
+    overflow: hidden;
+  }
+
+  .browser-bar {
+    height: 19px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 9px;
+    background: linear-gradient(180deg, #f8fff5, #edffe7);
+    border-bottom: 1px solid rgba(12, 40, 14, 0.07);
+    position: relative;
+  }
+
+  .browser-bar i {
+    width: 4.6px;
+    height: 4.6px;
+    border-radius: 50%;
+    background: #ff5f57;
+    display: block;
+  }
+
+  .browser-bar i:nth-child(2) { background: #febc2e; }
+  .browser-bar i:nth-child(3) { background: #28c840; }
+
+  .browser-url {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 12px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(14, 43, 15, 0.08);
+    display: flex;
+    align-items: center;
+    font-size: 6px;
+    font-weight: 500;
+    letter-spacing: 0.05px;
+    color: #4e6a50;
+    white-space: nowrap;
+  }
+
+  .browser-shot {
+    display: block;
+    width: 100%;
+    height: 236px;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  /* Light-mode customer app phone */
+  .phone {
+    position: absolute;
+    left: 192px;
+    top: 101px;
+    width: 92px;
+    z-index: 4;
+    padding: 4.5px;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #343937 0%, #0b0d0c 45%, #050706 100%);
+    box-shadow:
+      0 22px 34px -10px rgba(4, 28, 7, 0.45),
+      0 0 0 1px rgba(0, 0, 0, 0.8),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .phone::before {
+    content: "";
+    position: absolute;
+    left: -1.6px;
+    top: 27px;
+    width: 1.8px;
+    height: 12px;
+    border-radius: 2px;
+    background: #232725;
+  }
+
+  .phone::after {
+    content: "";
+    position: absolute;
+    right: -1.6px;
+    top: 32px;
+    width: 1.8px;
+    height: 18px;
+    border-radius: 2px;
+    background: #232725;
+  }
+
+  .phone-screen {
+    border-radius: 14.5px;
+    overflow: hidden;
+    background: #f4f5f4;
+    border: 1px solid #000;
+  }
+
+  .phone-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Light-mode admin dashboard floating card */
+  .admin {
+    position: absolute;
+    left: 401px;
+    top: 186px;
+    width: 176px;
+    z-index: 5;
+    border-radius: 13px;
+    border: 3px solid #fff;
+    background: #fff;
+    overflow: hidden;
+    box-shadow:
+      0 20px 36px -10px rgba(7, 42, 9, 0.36),
+      0 0 0 1px rgba(10, 32, 11, 0.1);
+  }
+
+  .admin img {
+    display: block;
+    width: 100%;
+    height: 108px;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  /* Soft fore/background accents */
+  .halo {
+    position: absolute;
+    left: 150px;
+    top: 120px;
+    width: 340px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(126, 255, 92, 0.2), rgba(126, 255, 92, 0) 68%);
+    filter: blur(6px);
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="halo"></div>
+
+    <div class="copy">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Bangaroo">
+        <div class="wordmark">Bangaroo</div>
+      </div>
+
+      <h1>
+        <span class="first">One Super App</span><br>
+        for food, shopping,<br>
+        rides, parcels, travel,<br>
+        health, payments &amp; more.
+      </h1>
+
+      <div class="eyebrow"><i></i>Customer app &middot; Driver mode &middot; Merchant app &middot; Admin &middot; Web</div>
+
+      <ul>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Customer &amp; driver app
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Merchant app
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Complete admin panel
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.4 6.2 5 8.7 9.6 3.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Next.js web storefront
+        </li>
+      </ul>
+
+      <div class="stack" aria-hidden="true">
+        <span class="chip flutter">
+          <svg viewBox="0 0 24 24"><path fill="#027DFD" d="M13.7 2 3 12.7l3.1 3.1L19.8 2h-6.1Zm.2 8.4-5.2 5.2 5.2 5.2h6.1l-5.2-5.2 5.2-5.2h-6.1Z"/></svg>
+        </span>
+        <span class="chip laravel">
+          <svg viewBox="0 0 24 24"><path fill="#FF2D20" d="M3 3.5 7.4 1l4.5 2.5v4.9l5.7 3.2 3.4-1.9v3.8l-9.1 5.2-9-5.1V3.5Zm3 2.3v5l6 3.4 6-3.4V9.4l-5.7-3.2-2.3 1.3-2.3-1.3-1.7-1v.6Zm3.6 2.3v1.1l2.4 1.4 2.5-1.4V10l-2.5 1.4L9.6 10v.1Z"/></svg>
+        </span>
+        <span class="chip filament">
+          <svg viewBox="0 0 24 24" fill="none"><path fill="#F59E0B" d="M12 2.5 3 7.3l9 4.8 9-4.8-9-4.8Z"/><path fill="#FBBF24" d="M3 11.2l9 4.8 9-4.8v2.5l-9 4.8-9-4.8v-2.5Z"/><path fill="#F59E0B" d="M3 16.1l9 4.8 9-4.8v2.3l-9 4.8-9-4.8v-2.3Z" opacity=".85"/></svg>
+        </span>
+        <span class="chip next">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0B0B0B"/><path d="M8.5 16.8V8.1h1.9l4.4 6.5V8.1h1.4v8.7h-1.7l-4.6-6.8v6.8H8.5Z" fill="#fff"/></svg>
+        </span>
+        <span class="chip ios">iOS</span>
+        <span class="chip android">
+          <svg viewBox="0 0 24 24"><path fill="#3DDC84" d="M4.6 15.2a7.4 7.4 0 0 1 14.8 0H4.6Z"/><path d="M8.1 7.2 6.8 5.3M15.9 7.2l1.3-1.9" stroke="#3DDC84" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.3" cy="12.2" r="1" fill="#fff"/><circle cx="14.7" cy="12.2" r="1" fill="#fff"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="tagline">
+      <span>18 services &middot; 150+ screens</span>
+      <span>One backend &middot; <em>ready to launch</em></span>
+    </div>
+
+    <div class="sticker" aria-hidden="true">
+      <small>All-in-one</small>
+      <strong>18</strong>
+      <span>Modules</span>
+    </div>
+
+    <div class="browser">
+      <div class="browser-bar">
+        <i></i><i></i><i></i>
+        <div class="browser-url">bangaroo.abbble.co.za/store</div>
+      </div>
+      <img class="browser-shot" src="assets/web-shop-light.webp" alt="Bangaroo light-mode web storefront">
+    </div>
+
+    <div class="phone">
+      <div class="phone-screen">
+        <img src="assets/app-home-light.webp" alt="Bangaroo light-mode customer app home screen">
+      </div>
+    </div>
+
+    <div class="admin">
+      <img src="assets/admin-dashboard-light.webp" alt="Bangaroo light-mode admin dashboard">
+    </div>
+  </div>
+</body>
+</html>
