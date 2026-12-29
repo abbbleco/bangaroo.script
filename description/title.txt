@@ -1,1 +1,1 @@
-Bangaroo | Delivery Flutter App With Laravel Admin Panel
+Bangaroo | All-in-one Rides & Delivery Platform With Admin Panel
